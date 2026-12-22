@@ -1,0 +1,38 @@
+name: مشكلة في ماس / Bug report
+description: شي ما ضبط أو توقف
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        البلاغ يشوفه الكل. لا تكتب معلومات خاصة، ولا ترفق `data.json`.
+        Issues are public. Do not include private information or attach `data.json`.
+  - type: textarea
+    id: what
+    attributes:
+      label: وش صار؟ / What happened?
+      description: وش سويت، ووش كنت تتوقع، ووش اللي صار بداله.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: نسخة ماس / MAS version
+      placeholder: "1.7"
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes:
+      label: نسخة ويندوز / Windows version
+      description: شغّل winver وتطلع لك.
+      placeholder: Windows 11 24H2
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: وين المشكلة؟ / Where?
+      options: [التثبيت / Install, النوتش / Notch, البرنامج / App, الويدجتس / Widgets, إشعارات البرامج / App notifications, الآيفون / iPhone, غيرها / Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: ملفات السجل (اختياري) / Logs (optional)
+      description: من %LOCALAPPDATA%\MAS مثل crash.txt أو phone-log.txt أو notify-log.txt. اقرأها قبل ترفقها.
