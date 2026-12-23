@@ -10,6 +10,10 @@ Copyright 2019 IBM Corp. SIL Open Font License 1.1. Full text: licenses/OFL-IBMP
 
 Copyright 2015-2020 The Aref Ruqaa Project Authors (https://github.com/alif-type/aref-ruqaa). SIL Open Font License 1.1. Full text: licenses/OFL-ArefRuqaa.txt
 
+## GeoNames
+
+Positions of Saudi cities come partly from GeoNames (https://www.geonames.org), Creative Commons Attribution 4.0.
+
 ## nlohmann/json 3.11.3
 
 MIT License. https://github.com/nlohmann/json

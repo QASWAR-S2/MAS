@@ -1,12 +1,17 @@
 # MAS
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/logo-light-ink.svg">
+  <img src="images/logo-dark-ink.svg" alt="MAS" width="300">
+</picture>
+
 [العربية](README.md)
 
-An interactive notch for Windows 11, with a tasks, projects and habits app and desktop widgets. All three share the same data, which stays on your PC with no account.
+An interactive notch for Windows 11, with a tasks, projects and habits app and desktop widgets. All three share the same data, which stays on your PC with no account. You can also share a project with other people through an invite link.
 
 > **Early version.** It has been tested on very few machines, mostly on one. Expect rough edges. Reports help.
 
-**[⬇ Download MAS 1.7](https://github.com/QASWAR-S2/MAS/raw/main/download/MAS-Setup.exe)**
+**[⬇ Download MAS 2.0](https://github.com/QASWAR-S2/MAS/raw/main/download/MAS-Setup.exe)**
 
 ![Today page](images/home-en.png)
 
@@ -20,7 +25,7 @@ You need Windows 11, 64-bit. Windows 10 is untested.
 
 The warning appears because MAS has no paid code signature, so Windows does not know the publisher. Download it only from this page. To check the file, compare `Get-FileHash .\MAS-Setup.exe` with [`SHA256SUMS.txt`](download/SHA256SUMS.txt).
 
-The first start walks you through language, city, notch style, starting with Windows, app notifications and iPhone. Every step is optional.
+The first start walks you through language, your name and picture, city, notch style, starting with Windows, app notifications and iPhone. Only the name is required.
 
 ![Welcome](images/welcome-en.png)
 
@@ -28,11 +33,21 @@ The first start walks you through language, city, notch style, starting with Win
 
 - **Notch:** clock, battery and network, today's tasks, focus timer, media and volume, prayer times and dhikr, downloads, and a shelf for files and copied pictures.
 - **Notifications and calls** from PC apps and from an iPhone.
-- **App:** tasks, projects with milestones, a goal map, habits, pages, a Hijri and Gregorian calendar, focus sessions and statistics.
+- **App:** tasks, projects with milestones, a goal map, habits, pages, a Hijri and Gregorian calendar, focus sessions, rounds with breaks between them, and statistics.
+- **Themes:** navy, black, ivory and ice, plus dark and light. The icon follows the theme.
 - **Widgets:** 11 desktop widgets. You can type straight into notes, tasks and the countdown.
 
+![The four themes](images/themes.png)
 ![Notch](images/notch-events.png)
 ![Widgets](images/widgets.png)
+
+## Shared projects
+
+Open a project, press Share, and send the invite link. It works for one person, expires after 24 hours, and nobody joins without your approval. Both sides see the same number, so you know who it is.
+
+People can be manager, deputy or member, and the manager decides who may assign tasks. An assigned task stays pending until its owner accepts or declines it. Only the project, its tasks and the pages you pick are shared. Every PC keeps a full copy and works offline.
+
+Sharing goes through an encrypted mailbox on Cloudflare. Content is encrypted on your PC first, and the key never reaches the mailbox. The feature is new and has only been tried in a test environment so far.
 
 ## iPhone
 
@@ -50,9 +65,11 @@ Off until you turn it on. Windows lets only an app with a signed identity read n
 
 ## Privacy
 
-- Everything is stored in `%LOCALAPPDATA%\MAS`. There is no account and no server.
+- Everything is stored in `%LOCALAPPDATA%\MAS`. There is no account.
 - Notifications are shown, not stored and not sent.
-- **The only thing MAS sends** is an iPhone app's identifier (such as `com.example.app`) to Apple's App Store, once per app, to download its icon. This happens only if you link an iPhone. Turn it off with "App icons from the App Store".
+- **MAS sends only two things, both by your choice:**
+  - A project you share, encrypted, with the name and picture its members see. If you share nothing, nothing is sent.
+  - An iPhone app's identifier (such as `com.example.app`) to Apple's App Store, once per app, to download its icon. This happens only if you link an iPhone. Turn it off with "App icons from the App Store".
 - App usage tracking, clipboard history and starting with Windows are off until you turn them on.
 
 [What each file holds](docs/privacy.md) (Arabic)
@@ -63,11 +80,11 @@ Run a newer installer over the old version to update. Your data stays. There are
 
 ## Known limits
 
-Prayer times cover 14 Saudi cities, in Saudi time. Phone notifications work with iPhone only. There is no sync between devices. Most Bluetooth adapters and screen setups are untested.
+Prayer times cover 150 Saudi cities and governorates, in Saudi time. Phone notifications work with iPhone only. Shared projects have no comments or file upload, and one person cannot sync two PCs. Most Bluetooth adapters and screen setups are untested.
 
 ## Report a problem
 
-[Open an issue](https://github.com/QASWAR-S2/MAS/issues/new/choose). `crash.txt`, `phone-log.txt` and `notify-log.txt` in `%LOCALAPPDATA%\MAS` help. They hold times, app names or identifiers and text lengths, never the text itself. Issues are public, so read a file before attaching it, and **do not attach `data.json`**: it holds your tasks and pages.
+[Open an issue](https://github.com/QASWAR-S2/MAS/issues/new/choose). `crash.txt`, `start-log.txt`, `phone-log.txt` and `notify-log.txt` in `%LOCALAPPDATA%\MAS` help. They hold times, app names or identifiers and text lengths, never the text itself. Issues are public, so read a file before attaching it, and **do not attach `data.json` or `sync.bin`**: they hold your tasks and pages, and your sharing keys.
 
 ## Source and licences
 
