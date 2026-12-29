@@ -11,7 +11,7 @@ An interactive notch for Windows 11, with an app for tasks, events, a class time
 
 > **Early version.** It has been tried on very few devices: mostly one PC, one iPhone and one Android phone. Expect rough edges. Reports help.
 
-**[⬇ Download MAS 2.2 for Windows](https://github.com/QASWAR-S2/MAS/raw/main/download/MAS-Setup.exe)** &nbsp;&nbsp;&nbsp; **[📱 Open it on your phone](https://masapp.online/app/)**
+**[⬇ Download MAS 2.2 for Windows](https://github.com/QASWAR-S2/MAS/releases/latest/download/MAS-Setup.exe)** &nbsp;&nbsp;&nbsp; **[📱 Open it on your phone](https://masapp.online/app/)**
 
 <a href="https://masapp.online/app/"><img src="images/qr-app.png" alt="A code that opens MAS on your phone" width="132"></a>
 
@@ -27,7 +27,7 @@ Point your phone's camera at the code to open MAS. [How to set it up](#mas-on-yo
 
 You need Windows 11, 64-bit. Windows 10 is untested.
 
-1. [Download `MAS-Setup.exe`](https://github.com/QASWAR-S2/MAS/raw/main/download/MAS-Setup.exe). If the browser says the file is not commonly downloaded, choose Keep.
+1. [Download `MAS-Setup.exe`](https://github.com/QASWAR-S2/MAS/releases/latest/download/MAS-Setup.exe). If the browser says the file is not commonly downloaded, choose Keep.
 2. Run it. Windows will say "Windows protected your PC". Choose **More info**, then **Run anyway**.
 3. Click Install (the button says «تنصيب», the installer is in Arabic). It installs for your account only and needs no administrator rights.
 

@@ -11,7 +11,7 @@
 
 > **نسخة أولية.** انجربت على أجهزة قليلة جدًا: أغلبها كمبيوتر واحد، وآيفون، وجوال أندرويد. توقع تلقى أشياء ما تضبط، وبلاغك يفيد.
 
-**[⬇ حمّل ماس 2.2 لويندوز](https://github.com/QASWAR-S2/MAS/raw/main/download/MAS-Setup.exe)** &nbsp;&nbsp;&nbsp; **[📱 افتحه على جوالك](https://masapp.online/app/)**
+**[⬇ حمّل ماس 2.2 لويندوز](https://github.com/QASWAR-S2/MAS/releases/latest/download/MAS-Setup.exe)** &nbsp;&nbsp;&nbsp; **[📱 افتحه على جوالك](https://masapp.online/app/)**
 
 <a href="https://masapp.online/app/"><img src="images/qr-app.png" alt="رمز يفتح ماس على جوالك" width="132"></a>
 
@@ -27,7 +27,7 @@
 
 تحتاج ويندوز 11 بمعالج 64 بت. ويندوز 10 ما انجرب.
 
-1. [نزّل `MAS-Setup.exe`](https://github.com/QASWAR-S2/MAS/raw/main/download/MAS-Setup.exe). إذا قال المتصفح إن الملف مو معروف، اختر «احتفاظ» (Keep).
+1. [نزّل `MAS-Setup.exe`](https://github.com/QASWAR-S2/MAS/releases/latest/download/MAS-Setup.exe). إذا قال المتصفح إن الملف مو معروف، اختر «احتفاظ» (Keep).
 2. شغّل الملف. بيطلع لك تحذير من ويندوز «Windows protected your PC». اضغط **More info** ثم **Run anyway** (بالعربي: «مزيد من المعلومات» ثم «التشغيل على أية حال»).
 3. اضغط «تنصيب». يتثبت لحسابك بس، وما يطلب صلاحيات مدير.
 
