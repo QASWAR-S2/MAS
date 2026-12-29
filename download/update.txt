@@ -1,0 +1,32 @@
+MAS1 DHp29Ep6U9WhRqjL4ICL38DH+/KbFZZyyP03tsSR+rOvawM0GA7iEDTNO2Bi3bYWQX8RAZj+ANg4fhizWG4ENw==
+{
+ "v": "2.2.1",
+ "date": "2026-12-29 15:10",
+ "min": "2.2.0",
+ "size": 3078792,
+ "sha256": "3fac6e04b16eaa3c2cb0e1b513ba904f88a5969645198173df8f27f588695751",
+ "ar": [
+  "ماس على جوالك: آيفون وأندرويد، من masapp.online",
+  "مزامنة بين أجهزتك بدون حساب، ومعها رمز استرجاع",
+  "مواعيدك الخاصة، وتتكرر كل يوم أو أسبوع أو شهر",
+  "جدول دراسي وإجازات",
+  "يفهم «بكرا» و«15 يناير» و«10 رمضان» في الكتابة السريعة",
+  "تنبيه قبل الوقت، وتنبيه إذا بدأ",
+  "المشاركة من الجوال",
+  "ترفق ملفات من الجوال، وتفتحها داخل ماس",
+  "مهام المشروع حسب المرحلة، والقوائم الطويلة صار لها سكرول",
+  "التحديث من داخل ماس، وما يتثبت شي بدون ما تضغط"
+ ],
+ "en": [
+  "MAS on your phone: iPhone and Android, at masapp.online",
+  "Sync between your devices with no account, and a recovery code",
+  "Your own events, repeating daily, weekly or monthly",
+  "A class timetable with holidays",
+  "Quick add understands tomorrow, January 15 and Hijri dates",
+  "A reminder ahead of time, and one at the start",
+  "Sharing from the phone",
+  "Attach files from the phone, and open them inside MAS",
+  "Project tasks by milestone, and long lists scroll",
+  "Updates from inside MAS, and nothing installs until you press"
+ ]
+}

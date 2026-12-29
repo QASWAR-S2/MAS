@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        البلاغ يشوفه الكل. لا تكتب معلومات خاصة، ولا ترفق `data.json` ولا `sync.bin` ولا `cal.bin`.
-        Issues are public. Do not include private information or attach `data.json`, `sync.bin` or `cal.bin`.
+        البلاغ يشوفه الكل. لا تكتب معلومات خاصة، ولا ترفق هذي الملفات: `data.json` و`data.prev.json` و`before-sync.json` و`before-restore.json` و`sync.bin` و`cal.bin` ومجلد `backups`. ولا تصوّر رمز الربط ولا رمز الاسترجاع ولا رابط دعوة شغال.
+        Issues are public. Do not include private information, and never attach `data.json`, `data.prev.json`, `before-sync.json`, `before-restore.json`, `sync.bin`, `cal.bin` or the `backups` folder. No pictures of a link code, a recovery code or a working invite link.
   - type: textarea
     id: what
     attributes:
@@ -17,20 +17,25 @@ body:
     id: version
     attributes:
       label: نسخة ماس / MAS version
-      placeholder: "2.1"
+      placeholder: "2.2.1"
     validations: { required: true }
   - type: input
     id: windows
     attributes:
       label: نسخة ويندوز / Windows version
-      description: شغّل winver وتطلع لك.
+      description: شغّل winver وتطلع لك. إذا ما عندك كمبيوتر اكتب «بدون». / Run winver, or write "none" if you only use a phone.
       placeholder: Windows 11 24H2
     validations: { required: true }
+  - type: input
+    id: phone
+    attributes:
+      label: الجوال ونسخة نظامه، إذا المشكلة فيه / Phone and system version, if it is about the phone
+      placeholder: iPhone 15, iOS 18.5 / Galaxy S24, Android 15, Chrome
   - type: dropdown
     id: area
     attributes:
       label: وين المشكلة؟ / Where?
-      options: [التثبيت / Install, النوتش / Notch, البرنامج / App, الويدجتس / Widgets, إشعارات البرامج / App notifications, الآيفون / iPhone, غيرها / Other]
+      options: [التثبيت / Install, النوتش / Notch, البرنامج / App, الويدجتس / Widgets, إشعارات البرامج / App notifications, إشعارات الآيفون في النوتش / iPhone notifications in the notch, ماس على الجوال / MAS on the phone, المزامنة / Sync, المشاريع المشتركة / Shared projects, التحديث / Updating, غيرها / Other]
   - type: textarea
     id: logs
     attributes:
