@@ -1,6 +1,6 @@
 # Third-party software in MAS
 
-MAS itself is not open source. These parts belong to others and are used under their own licences. MAS on the phone carries the same list at https://masapp.online/app/licenses.txt.
+MAS itself is open under GPL-3.0 ([LICENSE](LICENSE)). These parts belong to others and are used under their own licences. MAS on the phone carries the same list at https://masapp.online/app/licenses.txt.
 
 ## IBM Plex Sans Arabic
 

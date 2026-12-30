@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        البلاغ يشوفه الكل. لا تكتب معلومات خاصة، ولا ترفق هذي الملفات: `data.json` و`data.prev.json` و`before-sync.json` و`before-restore.json` و`sync.bin` و`cal.bin` ومجلد `backups`. ولا تصوّر رمز الربط ولا رمز الاسترجاع ولا رابط دعوة شغال.
-        Issues are public. Do not include private information, and never attach `data.json`, `data.prev.json`, `before-sync.json`, `before-restore.json`, `sync.bin`, `cal.bin` or the `backups` folder. No pictures of a link code, a recovery code or a working invite link.
+        البلاغ يشوفه الكل. لا تكتب معلومات خاصة، ولا ترفق هذي الملفات: `data.json` و`data.prev.json` و`before-sync.json` و`before-restore.json` و`sync.bin` و`cal.bin` و`ai.bin` ومجلدات `backups` و`ai-chats`. ولا تصوّر رمز الربط ولا رمز الاسترجاع ولا رابط دعوة شغال.
+        Issues are public. Do not include private information, and never attach `data.json`, `data.prev.json`, `before-sync.json`, `before-restore.json`, `sync.bin`, `cal.bin`, `ai.bin`, or the `backups` and `ai-chats` folders. No pictures of a link code, a recovery code or a working invite link.
   - type: textarea
     id: what
     attributes:
@@ -17,7 +17,7 @@ body:
     id: version
     attributes:
       label: نسخة ماس / MAS version
-      placeholder: "2.2.1"
+      placeholder: "3.0.0"
     validations: { required: true }
   - type: input
     id: windows

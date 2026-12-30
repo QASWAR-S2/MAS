@@ -1,0 +1,22 @@
+/* MAS service worker: opens the page without a net, and turns an encrypted push into a readable notification. Served as /app/sw.js */
+importScripts('core.js');
+const V='mas-1',FILES=['./','core.js','store.js','sync.js','manifest.webmanifest','icon-192.png','icon-512.png']; // the build adds the page's own files and a new V for every version
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V&&x.startsWith('mas-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||!u.pathname.startsWith('/app/'))return;const nav=e.request.mode=='navigate';e.respondWith(caches.open(V).then(async c=>{const h=await c.match(nav?'./':e.request,{ignoreSearch:true});if(h)return h;return fetch(e.request)}))});
+// the page leaves the keys here (IndexedDB 'mas', store 'kv', key 'sw')
+const keys=()=>new Promise(r=>{let q;try{q=indexedDB.open('mas',1)}catch{return r(null)}q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onerror=()=>r(null);q.onsuccess=()=>{const g=q.result.transaction('kv').objectStore('kv').get('sw');g.onsuccess=()=>{r(g.result||null);q.result.close()};g.onerror=()=>r(null)}});
+async function read(p,k){const C=self.MasCore,L=(a,e)=>k&&k.en?e:a,any={title:L('ماس','MAS'),body:L('عندك شي جديد في ماس','Something new in MAS'),tag:'mas',go:null};if(!p||!k)return any;const J=b=>{try{return JSON.parse(C.td.decode(b))}catch{return null}};
+ if(p.k=='a'){const m=k.mem[p.by],b=m&&String(p.d).split('.')[0]==m.dh?await C.openFrom(k.mk,'mas-ping','ping|'+p.b+'|'+k.who,p.d):null,x=b&&J(b);if(!x)return{...any,body:L('وصلتك مهمة جديدة','You were given a task'),tag:'ask'};const n=m.n||L('أحد الأعضاء','Someone');if(x.q=='p')return{title:L(n+' يقترح مهمة: '+x.t,n+' proposes a task: '+x.t),body:x.p||'',tag:'q-'+x.id,go:{t:'q',id:x.pid}};
+  return{title:L(n+' عطاك مهمة: '+x.t,n+' gave you a task: '+x.t),body:[x.p,x.due&&L('الموعد '+x.due,'Due '+x.due)].filter(Boolean).join(L('، ',', ')),tag:'t-'+x.id,go:{t:'t',id:x.id,pid:x.pid}}}
+ // someone opened an invite of mine: the request, sealed with what is inside the link
+ if(p.k=='j'){const i=k.inv&&k.inv[p.i],b=k.box&&k.box[p.b],S=i&&C.un(i.S),r=S&&p.d&&await C.open(await C.sha('mas-join',S),p.i,p.d),x=r&&J(r),n=x&&typeof x.n=='string'?x.n.slice(0,60):'';return{title:n?L(n+' يبي ينضم',n+' wants to join'):L('أحد يبي ينضم لمشروعك','Someone wants to join your project'),body:b&&b.t||'',tag:'j-'+p.i,go:b?{t:'j',id:b.pid}:null}}
+ // and here, someone said yes to me
+ if(p.k=='y'){const j=k.join&&k.join[p.i];return{title:L('انقبل طلبك','You are in'),body:j&&j.t||L('المشروع ينزل عندك أول ما تفتح ماس','The project arrives when you open MAS'),tag:'j-'+p.i,go:{t:'y',id:p.b}}}
+ if(p.k=='r'){const K=k.K[p.e],b=K&&await C.open(C.un(K),k.gid+'|rem|'+p.i,p.d),x=b&&J(b);if(!x)return any;if(x.s)return{title:x.t||L('موعد','Event'),body:C.whenTx(x.w,C.minTo(x.s,Date.now()),!!k.en)+(x.b?'\n'+x.b:''),tag:'r-'+(x.w=='t'?x.o&&x.o.id||p.i:x.w+x.s+':'+String(x.t).slice(0,40)),go:x.o||null}; // the second one of the same thing takes the place of the first, with sound
+  return{title:x.t,body:x.b||'',tag:'r-'+(x.o&&x.o.id||p.i),go:x.o||null}}
+ return any}
+// something must always be shown: a push that shows nothing makes the phone stop allowing them
+self.addEventListener('push',e=>e.waitUntil((async()=>{let p=null;try{p=e.data&&e.data.json()}catch{}let n;try{n=await read(p,await keys())}catch{n=await read(null,null)}await self.registration.showNotification(n.title,{body:n.body,tag:n.tag,renotify:true,icon:'icon-192.png',badge:'icon-192.png',dir:'auto',data:{go:n.go}});(await self.clients.matchAll({type:'window'})).forEach(c=>c.postMessage({t:'pushed'}))})()));
+self.addEventListener('notificationclick',e=>{e.notification.close();const g=e.notification.data&&e.notification.data.go,h=g&&/^[\w-]{1,64}$/.test(g.id||'')?'#open='+g.t+':'+g.id:'';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async l=>{const c=l.find(x=>new URL(x.url).pathname.startsWith('/app/'));if(c){await c.focus();c.postMessage({t:'open',go:g})}else await self.clients.openWindow('/app/'+h)}))});
+self.addEventListener('pushsubscriptionchange',e=>e.waitUntil(self.clients.matchAll({type:'window'}).then(l=>l.forEach(c=>c.postMessage({t:'resub'})))));
