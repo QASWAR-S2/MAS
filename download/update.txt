@@ -1,32 +1,32 @@
-MAS1 DHp29Ep6U9WhRqjL4ICL38DH+/KbFZZyyP03tsSR+rOvawM0GA7iEDTNO2Bi3bYWQX8RAZj+ANg4fhizWG4ENw==
+MAS1 bmfhPr0pg5lwD5HRpCLNAoLKqZ6uQGV7bdcQ5yZTHRyWEW27RVMRUCq7UcsRm7JsCvtuMpezew+ubzcDch3Ikg==
 {
- "v": "2.2.1",
- "date": "2026-12-29 15:10",
+ "v": "3.0.0",
+ "date": "2026-12-30 19:26",
  "min": "2.2.0",
- "size": 3078792,
- "sha256": "3fac6e04b16eaa3c2cb0e1b513ba904f88a5969645198173df8f27f588695751",
+ "size": 3227326,
+ "sha256": "b8e514f22561fe12b628afa86de50d21a3221693609e1271994e524866bb83d9",
  "ar": [
-  "ماس على جوالك: آيفون وأندرويد، من masapp.online",
-  "مزامنة بين أجهزتك بدون حساب، ومعها رمز استرجاع",
-  "مواعيدك الخاصة، وتتكرر كل يوم أو أسبوع أو شهر",
-  "جدول دراسي وإجازات",
-  "يفهم «بكرا» و«15 يناير» و«10 رمضان» في الكتابة السريعة",
-  "تنبيه قبل الوقت، وتنبيه إذا بدأ",
-  "المشاركة من الجوال",
-  "ترفق ملفات من الجوال، وتفتحها داخل ماس",
-  "مهام المشروع حسب المرحلة، والقوائم الطويلة صار لها سكرول",
-  "التحديث من داخل ماس، وما يتثبت شي بدون ما تضغط"
+  "اسأل ماس: مساعد يعرف مهامك ومواعيدك، بحسابك في ChatGPT أو بمفتاح Claude",
+  "كل تغيير يسويه المساعد معه «تراجع»، وهو مطفي إلى أن تربطه",
+  "يقرا الصور وPDF وملفات أوفيس اللي ترفقها",
+  "يسوي لك ملفات PDF ووورد وإكسل وبوربوينت",
+  "تسأله من النوتش، وتسحب عليها ملف، وتقص الشاشة بـ Ctrl+Alt+S",
+  "ويدجت «اسأل ماس» على سطح المكتب",
+  "محادثاتك محفوظة وترجع لها",
+  "تربط ماس داخل ChatGPT وClaude",
+  "ملخص يومك كل صباح إذا فعّلته",
+  "كود ماس صار مفتوح"
  ],
  "en": [
-  "MAS on your phone: iPhone and Android, at masapp.online",
-  "Sync between your devices with no account, and a recovery code",
-  "Your own events, repeating daily, weekly or monthly",
-  "A class timetable with holidays",
-  "Quick add understands tomorrow, January 15 and Hijri dates",
-  "A reminder ahead of time, and one at the start",
-  "Sharing from the phone",
-  "Attach files from the phone, and open them inside MAS",
-  "Project tasks by milestone, and long lists scroll",
-  "Updates from inside MAS, and nothing installs until you press"
+  "Ask MAS: an assistant that knows your tasks and events, with your ChatGPT account or a Claude key",
+  "Every change it makes has an Undo, and it is off until you link it",
+  "It reads the pictures, PDF and Office files you attach",
+  "It makes PDF, Word, Excel and PowerPoint files",
+  "Ask from the notch, drop a file on it, or cut the screen with Ctrl+Alt+S",
+  "An Ask MAS widget for the desktop",
+  "Your conversations are kept",
+  "Link MAS inside ChatGPT and Claude",
+  "A summary of your day every morning, if you turn it on",
+  "The source code of MAS is open"
  ]
 }
